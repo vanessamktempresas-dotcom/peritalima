@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanessa Lima | Perita Grafotécnica e Assistente Técnica</title>
+<meta name="description" content="Perita judicial e assistente técnica em Grafotécnica, Documentoscopia e Papiloscopia. Sede em Jacobina/BA, cadastrada em tribunais de diferentes estados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#120d0a;
+  --bg-2:#1b1410;
+  --bg-3:#251b15;
+  --gold:#c9a46a;
+  --gold-2:#e6c992;
+  --gold-3:#8d6a3c;
+  --paper:#f1e8d9;
+  --text:#efe6d8;
+  --soft:#c8baa6;
+  --muted:#9a8a77;
+  --line:rgba(201,164,106,.18);
+  --glow:rgba(201,164,106,.16);
+  --display:"Cormorant Garamond", Georgia, serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --hand:"Mrs Saint Delafield", cursive;
+  --r-lg:28px; --r:20px; --r-sm:14px;
+  --shadow:0 30px 60px -20px rgba(0,0,0,.65), 0 12px 24px -12px rgba(0,0,0,.5);
+  --w:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font:400 16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* granulação de papel sobre toda a página */
+body::before{
+  content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px;border-radius:6px}
+.wrap{width:min(var(--w),100% - 48px);margin-inline:auto;position:relative}
+.ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+h1,h2,h3{font-family:var(--display);font-weight:500;color:var(--text);letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.6vw,58px);line-height:1.05}
+h2 em,h1 em{font-style:italic;font-weight:400;color:var(--gold-2)}
+h3{font-size:26px;line-height:1.2}
+p{max-width:62ch}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--gold);margin-bottom:20px}
+.kicker::before{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.lead{font-size:19px;line-height:1.75;color:var(--soft)}
+
+/* Botões */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;
+  border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.btn-gold{
+  color:#1a120c;background:linear-gradient(135deg,var(--gold-2),var(--gold) 45%,var(--gold-3));
+  box-shadow:0 10px 30px -8px rgba(201,164,106,.55), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 40px -10px rgba(201,164,106,.7), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{color:var(--text);border:1px solid rgba(201,164,106,.45);background:rgba(201,164,106,.06);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(201,164,106,.14);border-color:var(--gold)}
+.btn .ico{width:19px;height:19px}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s, box-shadow .3s, backdrop-filter .3s}
+.top.scrolled{background:rgba(18,13,10,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.mono{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font:500 19px/1 var(--display);letter-spacing:.02em;color:var(--gold-2);
+  border:1px solid rgba(201,164,106,.5);background:radial-gradient(circle at 30% 25%,rgba(230,201,146,.18),transparent 70%);
+}
+.brand b{display:block;font:500 22px/1.1 var(--display)}
+.brand small{display:block;font-size:12.5px;color:var(--muted)}
+.top nav ul{display:flex;gap:34px;list-style:none}
+.top nav a{text-decoration:none;font-size:14.5px;color:var(--soft);position:relative;padding:6px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.top nav a:hover{color:var(--text)}
+.top nav a:hover::after{transform:scaleX(1)}
+.top .btn{min-height:44px;padding:0 22px;font-size:14px}
+
+/* HERO */
+.hero{position:relative;min-height:min(100vh,980px);min-height:min(100svh,980px);display:flex;align-items:center;overflow:hidden;
+  background:
+    radial-gradient(60% 70% at 78% 40%, rgba(201,164,106,.20), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgba(120,70,35,.25), transparent 70%),
+    linear-gradient(180deg,#17110d 0%, var(--bg) 100%);
+}
+.hero-photo{position:absolute;top:56px;right:0;bottom:0;width:min(58%,860px);z-index:0}
+.hero-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 0%;
+  filter:saturate(.9) contrast(1.06) brightness(.78) sepia(.12);
+}
+.hero-photo::after{content:"";position:absolute;inset:-1px;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--bg) 0%,rgba(18,13,10,.92) 14%,rgba(18,13,10,.55) 32%,rgba(18,13,10,0) 55%),
+    linear-gradient(0deg,var(--bg) 0%,rgba(18,13,10,.6) 18%,rgba(18,13,10,0) 40%),
+    linear-gradient(180deg,rgba(18,13,10,.55) 0%,rgba(18,13,10,0) 18%),
+    radial-gradient(70% 55% at 62% 30%,rgba(201,164,106,.10),transparent 70%),
+    radial-gradient(90% 80% at 70% 40%,transparent 45%,rgba(18,13,10,.65));
+}
+.hero-mono{
+  position:absolute;right:30%;top:50%;transform:translateY(-50%);z-index:0;
+  font:400 min(52vw,720px)/1 var(--display);color:transparent;
+  -webkit-text-stroke:1px rgba(201,164,106,.10);user-select:none;pointer-events:none;
+}
+section.hero{padding:0}
+.hero .wrap{z-index:2;padding:130px 0 100px}
+.hero-text{max-width:620px}
+.hero h1{font-size:clamp(44px,6vw,84px);line-height:.98;margin-bottom:28px;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.hero .lead{max-width:50ch;margin-bottom:40px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-id{display:flex;align-items:center;gap:18px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);max-width:520px}
+.hero-id .sig{font:400 46px/1 var(--hand);color:var(--gold-2);white-space:nowrap}
+.hero-id span{font-size:14px;color:var(--soft);line-height:1.5}
+.scroll-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:1px solid rgba(201,164,106,.45);border-radius:20px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:3px;background:var(--gold);transform:translateX(-50%);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+/* Faixa de áreas */
+.ticker{position:relative;z-index:3;overflow:hidden;border-block:1px solid var(--line);
+  background:linear-gradient(90deg,#1d150f,#2a1e15 50%,#1d150f)}
+.ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker ul{display:flex;list-style:none}
+.ticker li{display:flex;align-items:center;gap:22px;padding:18px 22px;font:500 20px/1 var(--display);font-style:italic;color:var(--soft);white-space:nowrap}
+.ticker li::after{content:"";width:6px;height:6px;transform:rotate(45deg);background:var(--gold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Seções */
+section{position:relative;padding:130px 0}
+.glow-tl::before,.glow-br::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;filter:blur(40px);pointer-events:none;z-index:0}
+.glow-tl::before{left:-220px;top:-120px;background:radial-gradient(circle,rgba(201,164,106,.12),transparent 65%)}
+.glow-br::before{right:-220px;bottom:-160px;background:radial-gradient(circle,rgba(201,164,106,.10),transparent 65%)}
+.sec-head{max-width:720px;margin-bottom:64px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .kicker{justify-content:center}
+.sec-head.center .kicker::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-head p{margin-top:20px;color:var(--soft)}
+.sec-head.center p{margin-inline:auto}
+
+/* Cartão com borda dourada em degradê */
+.card{
+  position:relative;border-radius:var(--r);padding:36px;
+  background:linear-gradient(160deg,rgba(43,32,24,.92),rgba(24,18,14,.92));
+  box-shadow:var(--shadow);isolation:isolate;
+  transition:transform .35s ease, box-shadow .35s ease;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:-1;
+  background:linear-gradient(150deg,rgba(230,201,146,.55),rgba(201,164,106,.08) 40%,rgba(201,164,106,.05) 60%,rgba(230,201,146,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+}
+.icon-badge{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:var(--gold-2);margin-bottom:26px;
+  background:linear-gradient(145deg,rgba(230,201,146,.22),rgba(141,106,60,.10));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px -10px rgba(201,164,106,.5);
+}
+.icon-badge .ico{width:26px;height:26px}
+
+/* Credenciais */
+.proof{padding:0;margin-top:-1px;position:relative;z-index:4}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);
+  background:linear-gradient(135deg,#2d2119,#1c1510);border:1px solid var(--line)}
+.proof-item{display:flex;gap:16px;align-items:flex-start;padding:30px 28px}
+.proof-item+.proof-item{border-left:1px solid var(--line)}
+.proof-item .ico{color:var(--gold);width:28px;height:28px;margin-top:2px}
+.proof-item strong{display:block;font:600 15px/1.35 var(--sans);color:var(--text);margin-bottom:4px}
+.proof-item span{font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* Sobre */
+.about{padding-top:100px}
+.about-grid{display:grid;grid-template-columns:4fr 6fr;gap:80px;align-items:center}
+.about-photo{position:relative}
+.about-photo img{border-radius:var(--r-lg);aspect-ratio:1/1;height:auto;object-fit:cover;object-position:center 12%;width:100%;box-shadow:var(--shadow);filter:sepia(.08) brightness(.95)}
+.about-photo::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid rgba(201,164,106,.35);border-radius:calc(var(--r-lg) + 6px);z-index:-1}
+.about-photo::after{content:"";position:absolute;inset:auto -60px -60px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,106,.25),transparent 70%);z-index:-1;filter:blur(10px)}
+.about-tag{
+  position:absolute;left:-28px;bottom:40px;display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:16px;
+  background:rgba(27,20,16,.82);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--shadow)
+}
+.about-tag .ico{color:var(--gold-2)}
+.about-tag strong{display:block;font-size:14px}
+.about-tag span{font-size:12.5px;color:var(--muted)}
+.about-text p+p{margin-top:18px}
+.about-text .lead{color:var(--text);font-size:21px}
+.about-text p{color:var(--soft);font-size:17.5px}
+
+/* Áreas */
+.areas{background:radial-gradient(60% 50% at 50% 55%,rgba(60,42,30,.55),transparent 75%)}
+.areas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;position:relative;z-index:1}
+.area-card h3{margin-bottom:12px}
+.area-card p{color:var(--soft);font-size:16px}
+.area-card .more{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:600;color:var(--gold);text-decoration:none}
+.area-card .more .ico{width:16px;height:16px;transition:transform .25s}
+.area-card:hover{transform:translateY(-6px);box-shadow:0 40px 70px -24px rgba(0,0,0,.75),0 0 0 1px rgba(201,164,106,.15),0 0 60px -20px var(--glow)}
+.area-card:hover .more .ico{transform:translateX(4px)}
+
+/* Exemplo de assinatura */
+.specimen-wrap{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center}
+.paper{
+  position:relative;border-radius:18px;padding:34px 30px 26px;color:#2a2019;rotate:-1.6deg;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 31px,rgba(42,32,25,.06) 31px 32px),
+    linear-gradient(160deg,#f6efe3,#e7dcc8);
+  box-shadow:0 50px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.4) inset, 0 0 120px -30px rgba(201,164,106,.35);
+}
+.paper-head{display:flex;justify-content:space-between;font-size:12.5px;color:#7a6650;margin-bottom:8px;border-bottom:1px dashed rgba(42,32,25,.2);padding-bottom:12px}
+.paper svg{width:100%;height:210px;overflow:visible;display:block}
+.sigtext{font-family:var(--hand);font-size:118px;fill:#1f2a44}
+/* caneta: cada traço da máscara é "escrito" em sequência, revelando a tinta */
+.pen path{fill:none;stroke:#fff;stroke-width:9.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1.02}
+.paper.play .pen path{animation:ink var(--t) cubic-bezier(.4,.1,.6,.9) calc(var(--d) + .35s) forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+.ann{opacity:0;transition:opacity .2s ease}
+.paper.play .ann{opacity:1;transition:opacity .8s ease calc(var(--ink) + .5s)}
+.ann line{stroke:#a3412c;stroke-width:1.3;fill:none}
+.ann .dash{stroke-dasharray:4 4}
+.ann circle{fill:none;stroke:#a3412c;stroke-width:1.3}
+.ann text{font:600 13px var(--sans);fill:#a3412c}
+.traits{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;list-style:none}
+.traits li{font-size:14px;padding:9px 16px;border-radius:999px;color:var(--soft);
+  background:linear-gradient(145deg,rgba(201,164,106,.12),rgba(201,164,106,.03));border:1px solid var(--line)}
+
+/* Método */
+.method{background:radial-gradient(45% 40% at 80% 25%,rgba(201,164,106,.10),transparent 75%),radial-gradient(60% 45% at 30% 80%,rgba(60,42,30,.45),transparent 75%)}
+.method-top{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center;margin-bottom:80px}
+.desk{position:relative}
+.desk img{border-radius:var(--r-lg);box-shadow:var(--shadow);aspect-ratio:3/2;height:auto;object-fit:cover;width:100%;filter:sepia(.22) saturate(.9) brightness(.86) contrast(1.05)}
+.desk::after{content:"";position:absolute;inset:0;border-radius:var(--r-lg);pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,13,10,0) 55%,rgba(18,13,10,.45)),radial-gradient(90% 80% at 50% 40%,transparent 55%,rgba(18,13,10,.35))}
+.desk::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:calc(var(--r-lg) + 6px);border:1px solid rgba(201,164,106,.35);z-index:-1}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.method-grid .card{padding:32px}
+.method-grid h3{font-size:23px;margin-bottom:10px}
+.method-grid p{font-size:15.5px;color:var(--soft)}
+.callout{margin-top:40px;display:flex;gap:22px;align-items:flex-start;padding:30px 34px;border-radius:var(--r);
+  background:linear-gradient(100deg,rgba(201,164,106,.16),rgba(201,164,106,.03) 70%);border:1px solid var(--line)}
+.callout .ico{color:var(--gold-2);width:28px;height:28px;margin-top:3px}
+.callout p{font:400 20px/1.55 var(--display);color:var(--text);max-width:none}
+
+/* Documentoscopia + Papiloscopia */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.pair .card{padding:44px}
+.pair h3{font-size:32px;margin-bottom:16px}
+.pair p{color:var(--soft)}
+.pair p+p{margin-top:14px}
+.pair .card.fp{overflow:hidden}
+.pair .card.fp::after{content:"";position:absolute;right:-70px;bottom:-70px;width:260px;height:260px;opacity:.10;z-index:-1;
+  background:repeating-radial-gradient(ellipse at 50% 60%,transparent 0 7px,var(--gold) 7px 8px);border-radius:50%}
+.pair .card.doc::after{content:"";position:absolute;right:28px;bottom:28px;width:120px;height:150px;opacity:.08;z-index:-1;border-radius:6px;
+  background:repeating-linear-gradient(0deg,var(--gold) 0 1px,transparent 1px 14px);border:1px solid var(--gold)}
+
+/* Funções */
+.roles{background:radial-gradient(60% 50% at 50% 60%,rgba(60,42,30,.5),transparent 75%)}
+section{overflow-x:clip}
+.roles-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.role .who{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#1a120c;padding:6px 14px;border-radius:999px;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));margin-bottom:18px}
+.role h3{font-size:34px;margin-bottom:20px}
+.role ul{list-style:none;display:grid;gap:14px}
+.role li{display:flex;gap:12px;color:var(--soft)}
+.role li .ico{width:20px;height:20px;color:var(--gold);margin-top:4px}
+.roles-foot{text-align:center;margin:40px auto 0;color:var(--muted)}
+
+/* Formação */
+.qual-grid{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:start}
+.qual-list{list-style:none;display:grid;gap:14px}
+.qual-list li{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:var(--r-sm);
+  background:linear-gradient(100deg,rgba(43,32,24,.9),rgba(27,20,16,.6));border:1px solid var(--line);
+  font:500 23px/1.2 var(--display);transition:border-color .25s, transform .25s}
+.qual-list li:hover{border-color:rgba(201,164,106,.45);transform:translateX(4px)}
+.qual-list li .ico{color:var(--gold);width:22px;height:22px}
+.qual-uni{margin-top:22px;display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:var(--r-sm);background:rgba(201,164,106,.08);border:1px dashed rgba(201,164,106,.35)}
+.qual-uni .ico{color:var(--gold-2);width:28px;height:28px}
+.qual-uni p{color:var(--soft);font-size:15.5px}
+
+/* Princípio */
+.principle{text-align:center;padding:150px 0;overflow:hidden;
+  background:radial-gradient(60% 80% at 50% 50%,rgba(201,164,106,.16),transparent 70%),var(--bg)}
+.principle .quote-mark{font:400 180px/0.6 var(--display);color:var(--gold);opacity:.5;display:block;margin-bottom:10px}
+.principle blockquote{font:italic 400 clamp(32px,4.2vw,54px)/1.15 var(--display);max-width:30ch;margin:0 auto;color:var(--text)}
+.principle p{margin:32px auto 0;color:var(--soft);max-width:56ch}
+.principle .rule{width:80px;height:1px;margin:40px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:4fr 7fr;gap:80px;align-items:start}
+.faq-list{display:grid;gap:14px}
+.faq details{border-radius:var(--r-sm);background:linear-gradient(160deg,rgba(43,32,24,.85),rgba(24,18,14,.85));border:1px solid var(--line);transition:border-color .25s, box-shadow .25s}
+.faq details[open]{border-color:rgba(201,164,106,.45);box-shadow:0 20px 50px -20px rgba(0,0,0,.7),0 0 50px -25px var(--glow)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 26px;font:500 21px/1.3 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(201,164,106,.4);color:var(--gold);transition:transform .3s, background .3s}
+.faq details[open] .plus{transform:rotate(45deg);background:rgba(201,164,106,.15)}
+.faq summary .plus .ico{width:16px;height:16px}
+.faq .ans{padding:0 26px 24px;color:var(--soft);font-size:15.5px}
+.faq-side .btn{margin-top:30px}
+
+/* Contato */
+.contact{padding-bottom:110px}
+.contact-panel{position:relative;overflow:hidden;border-radius:36px;display:grid;grid-template-columns:7fr 5fr;min-height:520px;box-shadow:var(--shadow);
+  background:
+    radial-gradient(70% 90% at 0% 0%,rgba(201,164,106,.22),transparent 60%),
+    linear-gradient(135deg,#2e2219,#18120e 70%);
+  border:1px solid rgba(201,164,106,.28)}
+.contact-body{padding:64px;position:relative;z-index:2}
+.contact-body .lead{margin:20px 0 36px}
+.contact-list{display:grid;gap:14px;margin-bottom:38px}
+.contact-list a,.contact-list div{display:flex;align-items:center;gap:16px;text-decoration:none;font-size:16px;color:var(--text)}
+.contact-list .icon-badge{width:46px;height:46px;border-radius:14px;margin:0}
+.contact-list .icon-badge .ico{width:20px;height:20px}
+.contact-list small{display:block;font-size:12.5px;color:var(--muted)}
+.contact-list a:hover{color:var(--gold-2)}
+.contact-photo{position:relative}
+.contact-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;
+  filter:sepia(.35) saturate(.85) brightness(.82);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 55%)}
+.contact-photo::after{content:"";position:absolute;inset:-1px;background:linear-gradient(0deg,rgba(24,18,14,.7),transparent 30%)}
+
+footer{padding:50px 0 40px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),#0d0907)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer .areas-line{color:var(--muted);font-size:14px}
+footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-top:20px;padding-top:24px;border-top:1px solid rgba(201,164,106,.08)}
+
+/* WhatsApp flutuante */
+.wa{position:fixed;right:24px;bottom:24px;z-index:60;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#1a120c;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-3));box-shadow:0 14px 34px -8px rgba(201,164,106,.7);transition:transform .25s}
+.wa:hover{transform:scale(1.06)}
+.wa .ico{width:26px;height:26px;stroke-width:1.8}
+.wa::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,164,106,.5);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+
+/* Revelação ao rolar */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* Responsivo */
+@media (max-width:1080px){
+  .top nav{display:none}
+  .proof-grid{grid-template-columns:repeat(2,1fr)}
+  .proof-item:nth-child(3){border-left:0}
+  .proof-item:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:900px){
+  section{padding:96px 0}
+  .hero{min-height:auto;display:block}
+  .hero-photo{position:relative;top:0;width:100%;height:min(68vh,600px);min-height:440px}
+  .hero-photo img{object-position:50% 12%}
+  .hero-photo::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(18,13,10,.7) 25%,rgba(18,13,10,0) 55%),linear-gradient(180deg,rgba(18,13,10,.6),transparent 20%)}
+  .hero-mono{display:none}
+  .hero .wrap{padding:0 0 90px;margin-top:-160px}
+  .scroll-cue{display:none}
+  .about-grid,.specimen-wrap,.method-top,.pair,.roles-grid,.qual-grid,.faq-grid,.areas-grid,.method-grid{grid-template-columns:1fr;gap:40px}
+  .about-photo{max-width:460px}
+  .about-tag{left:12px}
+  .contact-panel{grid-template-columns:1fr}
+  .contact-photo{height:360px;order:-1}
+  .contact-photo img{-webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 50%);mask-image:linear-gradient(0deg,transparent 0%,#000 50%)}
+  .contact-photo::after{display:none}
+  .contact-body{padding:8px 32px 44px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 36px)}
+  .brand small{display:none}
+  .top .btn{display:none}
+  .proof-grid{grid-template-columns:1fr}
+  .proof-item+.proof-item{border-left:0;border-top:1px solid var(--line)}
+  .card,.pair .card{padding:28px}
+  .hero-id .sig{font-size:38px}
+  .paper svg{height:150px}
+  .contact-body{padding:8px 24px 36px}
+  .wa{width:56px;height:56px;right:16px;bottom:16px}
+}
+.noanim .reveal{opacity:1;transform:none;transition:none}
+.noanim .pen path{stroke-dashoffset:0;animation:none!important}
+.noanim .paper .ann{opacity:1}
+.noanim .paper .ann{opacity:1;transition:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .ticker-track,.wa::before,.scroll-cue::after{animation:none}
+  .pen path{stroke-dashoffset:0;animation:none!important}
+  .paper .ann{opacity:1;transition:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></symbol>
+  <symbol id="i-fp" viewBox="0 0 24 24"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-court" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2 2.3.8v2.2c-4.5.3-9.1-4.3-8.8-8.8h2.2l.8 2.3z" stroke-width="1.2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Vanessa Lima, início">
+      <span class="mono" aria-hidden="true">VL</span>
+      <span><b>Vanessa Lima</b><small>Perícia Judicial e Assistência Técnica</small></span>
+    </a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#formacao">Formação</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold" href="#contato">Contato profissional</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="h1">
+    <span class="hero-mono" aria-hidden="true">VL</span>
+    <div class="hero-photo"><img src="fotos/vanessa-escritorio.jpg" alt="Vanessa Lima, perita judicial, em seu escritório" width="1018" height="1545" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="kicker reveal">Perita Judicial e Assistente Técnica</span>
+        <h1 id="h1" class="reveal d1">Perícia técnica em documentos, assinaturas e <em>identificação</em></h1>
+        <p class="lead reveal d2">Atuação em Grafotécnica, Documentoscopia e Papiloscopia, com abordagem técnica, criteriosa e compatível com as particularidades de cada demanda pericial.</p>
+        <div class="hero-ctas reveal d3">
+          <a class="btn btn-gold" href="https://wa.me/5574998144625" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Falar com a perita</a>
+          <a class="btn btn-ghost" href="#areas">Conhecer as áreas</a>
+        </div>
+        <div class="hero-id reveal d3">
+          <span class="sig" aria-hidden="true">Vanessa Lima</span>
+          <span>Cadastrada como perita em tribunais de diferentes estados. Sede em Jacobina, Bahia.</span>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"></span>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <ul><li>Grafotécnica</li><li>Documentoscopia</li><li>Papiloscopia</li><li>Assistência técnica</li><li>Análise de assinaturas</li><li>Elaboração de quesitos</li><li>Parecer técnico</li><li>Confronto de padrões</li></ul>
+      <ul><li>Grafotécnica</li><li>Documentoscopia</li><li>Papiloscopia</li><li>Assistência técnica</li><li>Análise de assinaturas</li><li>Elaboração de quesitos</li><li>Parecer técnico</li><li>Confronto de padrões</li></ul>
+    </div>
+  </div>
+
+  <!-- CREDENCIAIS -->
+  <section class="proof" aria-label="Credenciais" style="margin-top:64px">
+    <div class="wrap">
+      <div class="proof-grid reveal">
+        <div class="proof-item"><svg class="ico"><use href="#i-court"/></svg><div><strong>Perita judicial cadastrada</strong><span>Em tribunais de diferentes estados</span></div></div>
+        <div class="proof-item"><svg class="ico"><use href="#i-layers"/></svg><div><strong>Três áreas de formação</strong><span>Grafotécnica, Documentoscopia e Papiloscopia</span></div></div>
+        <div class="proof-item"><svg class="ico"><use href="#i-clip"/></svg><div><strong>Judicial e extrajudicial</strong><span>Perícia e assistência técnica às partes</span></div></div>
+        <div class="proof-item"><svg class="ico"><use href="#i-pin"/></svg><div><strong>Sede em Jacobina/BA</strong><span>Atuação em diferentes comarcas</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="about glow-br">
+    <div class="wrap about-grid">
+      <div class="about-photo reveal">
+        <img src="fotos/vanessa-retrato.jpg" alt="Retrato de Vanessa Lima" width="1025" height="1535" loading="lazy">
+        <div class="about-tag"><svg class="ico"><use href="#i-search"/></svg><div><strong>Análise criteriosa</strong><span>Cada caso avaliado individualmente</span></div></div>
+      </div>
+      <div class="about-text">
+        <span class="kicker reveal">Sobre</span>
+        <h2 class="reveal d1">Atuação técnica voltada à <em>prova pericial</em></h2>
+        <p class="lead reveal d2" style="margin-top:28px">Sou Vanessa Lima, perita judicial e assistente técnica com formação específica em Grafotécnica, Documentoscopia e Papiloscopia.</p>
+        <p class="reveal d2">Minha atuação é voltada à análise técnica de documentos, assinaturas, manuscritos, padrões de confronto e elementos de identificação, considerando o objeto da perícia, as condições do material examinado e os limites técnicos de cada análise.</p>
+        <p class="reveal d3">Sou cadastrada como perita em tribunais de diferentes estados e graduanda no curso de Tecnologia em Perícia Judicial e Extrajudicial, com formação contínua voltada ao aperfeiçoamento da atividade pericial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS -->
+  <section id="areas" class="areas glow-tl">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker reveal">Áreas de atuação</span>
+        <h2 class="reveal d1">Conhecimento técnico para cada <em>tipo de prova</em></h2>
+        <p class="reveal d2">Cada área tem objeto, método e limites próprios. A escolha depende do que precisa ser esclarecido no caso.</p>
+      </div>
+      <div class="areas-grid">
+        <article class="card area-card reveal">
+          <div class="icon-badge"><svg class="ico"><use href="#i-pen"/></svg></div>
+          <h3>Grafotécnica</h3>
+          <p>Análise técnica de assinaturas, rubricas e manuscritos por meio do estudo das características gráficas, da dinâmica da escrita e dos elementos individualizadores presentes no material examinado.</p>
+          <a class="more" href="#grafotecnica">Como é feita a análise <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card area-card reveal d1">
+          <div class="icon-badge"><svg class="ico"><use href="#i-doc"/></svg></div>
+          <h3>Documentoscopia</h3>
+          <p>Exame técnico de documentos e de seus elementos, com avaliação das características relevantes à análise de autenticidade, integridade, alterações e condições do material apresentado.</p>
+          <a class="more" href="#documentos">Saiba mais <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card area-card reveal">
+          <div class="icon-badge"><svg class="ico"><use href="#i-fp"/></svg></div>
+          <h3>Papiloscopia</h3>
+          <p>Análise de impressões papilares e de seus elementos individualizadores, utilizados em procedimentos técnicos de identificação e confronto.</p>
+          <a class="more" href="#documentos">Saiba mais <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="card area-card reveal d1">
+          <div class="icon-badge"><svg class="ico"><use href="#i-clip"/></svg></div>
+          <h3>Assistência Técnica Pericial</h3>
+          <p>Apoio técnico às partes e a seus advogados: análise de documentos, avaliação dos elementos periciais, elaboração de quesitos, apreciação de laudos e emissão de parecer técnico quando pertinente.</p>
+          <a class="more" href="#funcoes">Perita × assistente técnica <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAFOTÉCNICA -->
+  <section id="grafotecnica">
+    <div class="wrap specimen-wrap">
+      <div class="paper reveal" id="paper" style="--ink:4.21s" role="img" aria-label="Exemplo ilustrativo: assinatura com marcações de inclinação, linha de base, ataque e remate">
+        <div class="paper-head"><span>Exemplo ilustrativo</span><span>Peça questionada</span></div>
+        <svg viewBox="0 0 760 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <mask id="pen" maskUnits="userSpaceOnUse" x="0" y="0" width="760" height="260">
+              <g class="pen">
+              <path pathLength="1" style="--d:0.00s;--t:0.39s" d="M29.3 129.7L31.7 130.7L37.0 131.7L48.3 131.7L59.7 129.3L65.7 127.0L73.3 122.7L84.0 113.7L87.3 109.7L90.0 109.3L94.3 110.0L118.0 110.3L120.3 107.7L120.7 105.3L132.0 81.3L142.7 54.7L143.0 52.3L141.7 49.7L137.0 50.3L132.7 53.3L126.3 60.0L105.3 88.7L96.7 99.7L90.7 106.3L90.0 109.0"/>
+              <path pathLength="1" style="--d:0.46s;--t:0.04s" d="M81.0 116.7L83.7 114.0"/>
+              <path pathLength="1" style="--d:0.50s;--t:0.11s" d="M86.0 110.3L85.0 109.3L78.3 109.0L69.3 107.7L59.0 104.7L55.7 102.7L54.0 101.0L54.0 98.3L55.3 97.0L58.7 96.3L65.7 97.0L69.7 98.3L77.3 102.7L81.7 106.3L82.7 108.7"/>
+              <path pathLength="1" style="--d:0.61s;--t:0.09s" d="M86.7 111.0L95.7 123.0L99.7 130.7L101.0 132.0L103.3 132.7L106.7 130.3L110.3 125.0L116.7 113.3L117.0 111.0"/>
+              <path pathLength="1" style="--d:0.69s;--t:0.04s" d="M120.3 108.7L121.0 109.3L137.0 109.0L143.0 108.3L146.3 107.3"/>
+              <path pathLength="1" style="--d:0.81s;--t:0.04s" d="M143.0 130.7L145.0 128.3L145.7 125.0L154.0 114.0L155.0 110.3L157.0 108.3L158.0 108.0"/>
+              <path pathLength="1" style="--d:0.92s;--t:0.04s" d="M143.3 116.7L151.7 110.3L155.0 109.7"/>
+              <path pathLength="1" style="--d:1.03s;--t:0.06s" d="M145.0 128.7L148.3 128.0L154.3 123.0L170.0 112.0L172.3 111.7L173.7 112.7L175.7 111.0"/>
+              <path pathLength="1" style="--d:1.09s;--t:0.14s" d="M173.3 113.0L172.7 115.7L164.7 126.3L164.0 130.0L165.0 131.0L168.3 130.7L171.0 129.7L181.0 122.7L184.7 122.7L195.0 112.3L200.7 108.7L203.3 107.7L208.0 107.0L210.3 107.3L211.3 108.7L210.0 113.0L206.7 116.3L205.3 117.0"/>
+              <path pathLength="1" style="--d:1.30s;--t:0.05s" d="M184.3 123.0L183.3 129.3L184.0 130.0L186.0 130.0L189.7 129.0L194.0 125.7L197.0 125.7L202.3 119.7"/>
+              <path pathLength="1" style="--d:1.41s;--t:0.07s" d="M196.7 126.0L196.7 130.3L197.7 131.7L198.7 132.0L202.3 131.3L214.0 124.3L229.7 112.3"/>
+              <path pathLength="1" style="--d:1.55s;--t:0.35s" d="M245.0 133.7L253.3 131.7L259.0 129.7L268.7 125.7L279.0 120.3L280.3 120.3L281.7 119.0L293.3 113.0L297.0 109.3L300.7 109.3L302.3 108.7L319.3 108.7L321.0 107.3L321.7 104.7L325.7 97.7L326.0 94.3L329.0 91.3L329.7 89.7L333.3 86.0L336.7 85.3L351.0 74.0L356.7 69.0L367.0 58.0L369.3 53.3L369.7 49.0L369.0 48.0L364.3 48.0L358.7 50.3L353.7 54.0L350.0 57.7L345.3 63.7L334.3 81.0L333.0 86.0L332.0 87.0"/>
+              <path pathLength="1" style="--d:1.97s;--t:0.13s" d="M278.3 120.7L278.7 119.3L273.3 112.0L272.7 108.7L268.7 107.3L263.7 107.3L252.3 105.0L246.0 102.3L242.3 99.0L242.0 96.3L243.3 93.7L245.7 92.7L250.7 92.7L253.7 93.3L256.7 94.7L262.0 98.3L267.7 104.0L268.7 107.0"/>
+              <path pathLength="1" style="--d:2.11s;--t:0.04s" d="M273.0 108.7L275.0 108.3L282.3 109.0L292.0 109.0L296.0 109.7"/>
+              <path pathLength="1" style="--d:2.22s;--t:0.08s" d="M280.3 120.7L283.7 125.0L288.0 128.7L291.3 130.3L295.0 131.3L299.7 131.0L304.7 128.3L310.0 123.0L317.0 113.0L318.3 109.3"/>
+              <path pathLength="1" style="--d:2.37s;--t:0.04s" d="M303.7 108.3L304.7 106.0L322.3 95.0L325.7 94.3"/>
+              <path pathLength="1" style="--d:2.48s;--t:0.14s" d="M321.3 107.7L327.7 107.7L339.0 105.7L341.0 105.7L342.0 106.3L343.7 102.0L345.0 101.0L346.7 100.3L349.7 100.3L351.7 101.0L354.3 103.3L355.7 107.0L355.3 113.3L354.3 116.3L352.0 120.3L351.3 122.3L351.7 123.0L358.3 122.3L364.3 119.7L366.3 120.0L375.0 111.3"/>
+              <path pathLength="1" style="--d:2.69s;--t:0.04s" d="M341.7 106.7L343.3 115.7L345.0 117.0L346.3 119.3L348.3 121.3L350.3 122.3L351.3 122.0"/>
+              <path pathLength="1" style="--d:2.80s;--t:0.04s" d="M343.0 104.3L346.0 104.3L346.3 103.7"/>
+              <path pathLength="1" style="--d:2.91s;--t:0.06s" d="M343.0 115.7L339.7 118.7L336.7 123.0L335.3 127.0L335.3 129.3L336.0 130.3L336.7 131.0L338.3 131.3L343.3 130.0L349.3 124.7L349.3 123.7L350.0 123.0"/>
+              <path pathLength="1" style="--d:3.04s;--t:0.04s" d="M354.0 71.7L356.3 69.3"/>
+              <path pathLength="1" style="--d:3.08s;--t:0.04s" d="M357.7 68.3L361.3 64.7"/>
+              <path pathLength="1" style="--d:3.19s;--t:0.07s" d="M366.0 120.3L365.7 122.3L363.3 125.3L362.7 128.7L366.3 128.7L373.0 124.7L377.3 121.0L381.0 121.0L390.0 111.3"/>
+              <path pathLength="1" style="--d:3.33s;--t:0.15s" d="M380.7 121.3L380.0 124.3L378.7 126.3L378.0 130.0L378.3 130.7L382.7 130.3L393.3 123.7L412.7 109.0L415.3 108.0L419.0 107.7L420.0 108.7L419.0 112.7L414.3 118.0L405.7 124.3L401.3 126.7L399.7 129.0L397.0 129.3"/>
+              <path pathLength="1" style="--d:3.47s;--t:0.20s" d="M400.0 129.0L401.0 130.0L403.3 130.7L406.0 133.0L407.3 136.7L406.7 142.0L403.0 151.0L393.0 165.0L383.3 175.0L378.7 178.3L375.0 179.3L373.7 179.3L373.0 178.7L372.7 175.0L374.3 169.0L380.3 159.7L389.0 150.7L395.7 145.0L404.0 139.0L406.7 138.7"/>
+              <path pathLength="1" style="--d:3.74s;--t:0.04s" d="M381.7 158.0L386.0 153.7"/>
+              <path pathLength="1" style="--d:3.85s;--t:0.04s" d="M407.3 136.3L409.7 135.7L418.3 131.3"/>
+              <path pathLength="1" style="--d:3.96s;--t:0.08s" d="M443.7 120.0L438.3 125.7L438.3 130.3L440.0 132.0L444.0 131.3L452.7 126.3L471.0 112.7"/>
+              <path pathLength="1" style="--d:4.11s;--t:0.10s" d="M438.0 125.3L435.7 125.7L430.3 129.3L427.3 130.0L425.7 130.0L425.0 129.3L426.3 123.3L430.0 118.7L435.3 113.3L443.0 108.3L448.7 107.0L451.7 107.3L453.0 109.0L452.3 111.7L449.7 115.0L447.0 117.0"/>
+              </g>
+            </mask>
+          </defs>
+          <text class="sigtext" id="sig" x="40" y="132" mask="url(#pen)">Ana Souza</text>
+          <g class="ann">
+            <line class="dash" id="a-base" x1="20" y1="132" x2="600" y2="132"/>
+            <text id="t-base" x="606" y="136">linha de base</text>
+            <line id="a-incl" x1="0" y1="0" x2="0" y2="0"/>
+            <text id="t-incl" x="0" y="0">inclinação</text>
+            <circle id="a-ini" cx="0" cy="0" r="12"/>
+            <text id="t-ini" x="0" y="0">ataque</text>
+            <circle id="a-fim" cx="0" cy="0" r="12"/>
+            <text id="t-fim" x="0" y="0">remate</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <span class="kicker reveal">Grafotécnica</span>
+        <h2 class="reveal d1">Mais do que uma <em>comparação visual</em></h2>
+        <p class="lead reveal d2" style="margin-top:24px">A análise grafotécnica não se resume à observação de semelhanças entre assinaturas.</p>
+        <p class="reveal d2" style="margin-top:16px;color:var(--soft)">O exame considera as características do movimento gráfico e outros elementos capazes de revelar as particularidades da escrita. O confronto é feito a partir de material tecnicamente adequado e de padrões compatíveis com o objeto examinado.</p>
+        <ul class="traits reveal d3" aria-label="Características observadas">
+          <li>Movimento gráfico</li><li>Ritmo</li><li>Pressão</li><li>Inclinação</li><li>Proporção</li><li>Desenvolvimento dos traços</li><li>Ligações</li><li>Ataques</li><li>Remates</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section id="metodo" class="method">
+    <div class="wrap">
+      <div class="method-top">
+        <div>
+          <span class="kicker reveal">Atuação pericial</span>
+          <h2 class="reveal d1">A análise começa pelo <em>objeto da perícia</em></h2>
+          <p class="lead reveal d2" style="margin-top:24px">Cada trabalho pericial exige avaliação individualizada, a partir de três pontos.</p>
+        </div>
+        <div class="desk reveal d1"><img src="fotos/vanessa-mesa.jpg" alt="Vanessa Lima à mesa de trabalho, com lupa, microscópio digital e documentos em análise" width="1536" height="1024" loading="lazy"></div>
+      </div>
+      <div class="method-grid">
+        <div class="card reveal">
+          <div class="icon-badge"><svg class="ico"><use href="#i-search"/></svg></div>
+          <h3>O material disponível</h3>
+          <p>A natureza do documento ou vestígio e a qualidade do material definem o que pode ser examinado. Originais permitem observações que uma cópia não permite.</p>
+        </div>
+        <div class="card reveal d1">
+          <div class="icon-badge"><svg class="ico"><use href="#i-layers"/></svg></div>
+          <h3>Os padrões de confronto</h3>
+          <p>O confronto exige padrões adequados. Quando faltam, podem ser requisitados documentos em repartições públicas ou colhidos novos padrões em juízo (art. 478, §3º, do CPC).</p>
+        </div>
+        <div class="card reveal d2">
+          <div class="icon-badge"><svg class="ico"><use href="#i-msg"/></svg></div>
+          <h3>Os quesitos apresentados</h3>
+          <p>As perguntas do Juízo e das partes orientam o exame. A resposta se limita ao que o material permite afirmar tecnicamente.</p>
+        </div>
+      </div>
+      <div class="callout reveal">
+        <svg class="ico"><use href="#i-info"/></svg>
+        <p>Cópias digitais, documentos em baixa resolução ou padrões insuficientes podem limitar o alcance da análise. Identificar essas condições também integra o trabalho pericial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOSCOPIA E PAPILOSCOPIA -->
+  <section id="documentos" class="glow-br">
+    <div class="wrap">
+      <div class="pair">
+        <article class="card doc reveal">
+          <div class="icon-badge"><svg class="ico"><use href="#i-doc"/></svg></div>
+          <span class="kicker">Documentoscopia</span>
+          <h3>O documento também é objeto de análise</h3>
+          <p>A Documentoscopia examina características do próprio documento e de seus elementos constitutivos.</p>
+          <p>Conforme o caso, podem ser avaliados a composição documental, preenchimentos, elementos gráficos, alterações, reproduções e outras características relevantes. A possibilidade de cada conclusão depende da qualidade e das condições do material disponibilizado.</p>
+        </article>
+        <article class="card fp reveal d1">
+          <div class="icon-badge"><svg class="ico"><use href="#i-fp"/></svg></div>
+          <span class="kicker">Papiloscopia</span>
+          <h3>Impressões papilares aplicadas à identificação</h3>
+          <p>A Papiloscopia utiliza as características das impressões papilares em procedimentos de identificação e confronto, como na verificação da autoria de digitais apostas em contratos.</p>
+          <p>A qualidade, a nitidez e a quantidade de elementos disponíveis determinam a viabilidade e o alcance do exame.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNÇÕES -->
+  <section id="funcoes" class="roles">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker reveal">Atuação judicial e assistência técnica</span>
+        <h2 class="reveal d1">Diferentes funções dentro da <em>prova pericial</em></h2>
+      </div>
+      <div class="roles-grid">
+        <div class="card role reveal">
+          <span class="who"><svg class="ico" style="width:16px;height:16px"><use href="#i-court"/></svg>Nomeada pelo Juízo</span>
+          <h3>Perita judicial</h3>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Auxilia tecnicamente o Juízo em questões que dependem de conhecimento específico</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Responde aos quesitos do Juízo e das partes</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Elabora o laudo pericial</li>
+          </ul>
+        </div>
+        <div class="card role reveal d1">
+          <span class="who"><svg class="ico" style="width:16px;height:16px"><use href="#i-clip"/></svg>Indicada por uma das partes</span>
+          <h3>Assistente técnica</h3>
+          <ul>
+            <li><svg class="ico"><use href="#i-check"/></svg>Acompanha tecnicamente a produção da prova</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Auxilia na elaboração de quesitos</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Analisa o laudo e emite parecer técnico</li>
+          </ul>
+        </div>
+      </div>
+      <p class="roles-foot reveal">Em ambas as funções, a atuação permanece restrita às questões técnicas pertinentes ao objeto examinado.</p>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section id="formacao" class="glow-tl">
+    <div class="wrap qual-grid">
+      <div>
+        <span class="kicker reveal">Qualificação</span>
+        <h2 class="reveal d1">Formação voltada à <em>atividade pericial</em></h2>
+        <p class="reveal d2" style="margin-top:22px;color:var(--soft)">Formação específica nas áreas de atuação e aperfeiçoamento contínuo.</p>
+      </div>
+      <div>
+        <ul class="qual-list">
+          <li class="reveal"><svg class="ico"><use href="#i-dot"/></svg>Perícia Grafotécnica</li>
+          <li class="reveal d1"><svg class="ico"><use href="#i-dot"/></svg>Documentoscopia</li>
+          <li class="reveal d2"><svg class="ico"><use href="#i-dot"/></svg>Papiloscopia</li>
+          <li class="reveal d3"><svg class="ico"><use href="#i-dot"/></svg>Perícia Judicial</li>
+        </ul>
+        <div class="qual-uni reveal">
+          <svg class="ico"><use href="#i-cap"/></svg>
+          <p>Graduanda no curso de Tecnologia em Perícia Judicial e Extrajudicial pela UNINTER, com formação complementar em áreas relacionadas à atividade pericial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCÍPIO -->
+  <section class="principle">
+    <div class="wrap">
+      <span class="quote-mark reveal" aria-hidden="true">“</span>
+      <blockquote class="reveal d1">O objetivo da perícia não é confirmar uma hipótese, mas examinar tecnicamente o que foi apresentado.</blockquote>
+      <p class="reveal d2">Cada exame é conduzido a partir dos elementos efetivamente disponíveis, com critérios expostos com clareza e sem extrapolações incompatíveis com a evidência técnica.</p>
+      <div class="rule"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="duvidas" class="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <span class="kicker reveal">Dúvidas frequentes</span>
+        <h2 class="reveal d1">Antes de <em>começar</em></h2>
+        <p class="reveal d2" style="margin-top:22px;color:var(--soft)">Respostas para as perguntas mais comuns de advogados e partes.</p>
+        <a class="btn btn-ghost reveal d3" href="#contato">Tirar outra dúvida</a>
+      </div>
+      <div class="faq-list">
+        <details class="reveal"><summary>Qual a diferença entre perito judicial e assistente técnico?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans">O perito é nomeado pelo juiz e atua de forma imparcial para auxiliar o Juízo. O assistente técnico é indicado por uma das partes, é de sua confiança e acompanha tecnicamente a perícia, podendo apresentar parecer sobre o laudo.</div></details>
+        <details class="reveal"><summary>Quando devo indicar um assistente técnico?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans">Após a nomeação do perito, as partes têm 15 dias para indicar assistente técnico e apresentar quesitos (art. 465, §1º, do CPC). O ideal é buscar apoio técnico antes desse prazo.</div></details>
+        <details class="reveal"><summary>Uma cópia ou foto do documento serve para a perícia?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans">Depende do que se quer examinar. Cópias e imagens em baixa resolução limitam a observação de elementos como pressão e dinâmica do traço. Sempre que possível, o exame deve ser feito sobre o original.</div></details>
+        <details class="reveal"><summary>O que são padrões de confronto?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans">São escritos ou assinaturas de autoria conhecida, usados para comparação com o material questionado. Quando não há padrões suficientes, eles podem ser requisitados a repartições públicas ou colhidos em juízo.</div></details>
+        <details class="reveal"><summary>Atende casos fora da Bahia?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="ans">Sim. A atuação inclui tribunais de diferentes estados. A viabilidade de cada caso, inclusive quanto ao acesso aos documentos originais, é avaliada no primeiro contato.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato" class="contact">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div class="contact-body">
+          <span class="kicker">Contato profissional</span>
+          <h2>Vamos analisar o <em>seu caso</em></h2>
+          <p class="lead">Para assuntos relacionados à atuação pericial, nomeações judiciais ou assistência técnica.</p>
+          <div class="contact-list">
+            <a href="tel:+5574998144625"><span class="icon-badge"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Telefone e WhatsApp</small>(74) 99814-4625</span></a>
+            <a href="mailto:periciavanessalima@gmail.com"><span class="icon-badge"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>E-mail</small>periciavanessalima@gmail.com</span></a>
+            <div><span class="icon-badge"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Sede</small>Jacobina, Bahia</span></div>
+          </div>
+          <a class="btn btn-gold" href="https://wa.me/5574998144625" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Conversar pelo WhatsApp</a>
+        </div>
+        <div class="contact-photo"><img src="fotos/vanessa-estudio.jpg" alt="Vanessa Lima" width="1018" height="1545" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="mono" aria-hidden="true">VL</span><span><b>Vanessa Lima</b><small>Perícia Judicial e Assistência Técnica</small></span></a>
+    <div class="areas-line">Grafotécnica · Documentoscopia · Papiloscopia</div>
+    <div class="areas-line">www.peritalima.com.br</div>
+    <div class="copy">© 2026 Vanessa Lima. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5574998144625" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg class="ico"><use href="#i-chat"/></svg></a>
+
+<script>
+  // header ganha fundo ao rolar
+  var top_=document.getElementById('top');
+  var onScroll=function(){top_.classList.toggle('scrolled',scrollY>40)};
+  onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+  // revelação suave das seções
+  var rv=document.querySelectorAll('.reveal');
+  if(/noanim/.test(location.search)){document.documentElement.classList.add('noanim')}
+
+  // assinatura: escreve quando o cartão está bem visível e reinicia ao sair da tela
+  var paper=document.getElementById('paper');
+  if(paper&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.intersectionRatio>=.6){paper.classList.add('play')}
+      else if(!e.isIntersecting){paper.classList.remove('play')}
+    })},{threshold:[0,.6]}).observe(paper);
+  } else if(paper){paper.classList.add('play')}
+  if(!('IntersectionObserver' in window)||/noanim/.test(location.search)){rv.forEach(function(el){el.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}
+    })},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  }
+
+  // posiciona as marcações do exemplo a partir da medida real da assinatura
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+    var s=document.getElementById('sig');if(!s)return;
+    var b=s.getBBox(),base=132,set=function(id,a){var e=document.getElementById(id);for(var k in a)e.setAttribute(k,a[k])};
+    var x0=b.x+14,x1=b.x+b.width-10,ix=b.x+b.width*.26;
+    set('a-base',{x1:b.x-20,x2:x1+40});set('t-base',{x:x1+48,y:base+4});
+    set('a-ini',{cx:x0,cy:base-8});set('t-ini',{x:x0-18,y:base+48});
+    set('a-fim',{cx:x1,cy:base-14});set('t-fim',{x:x1-20,y:base+48});
+    set('a-incl',{x1:ix-14,y1:base+14,x2:ix+34,y2:b.y+6});set('t-incl',{x:ix+40,y:b.y+12});
+    var svg=s.ownerSVGElement,vx=b.x-34,vw=(x1+150)-vx;
+    svg.setAttribute('viewBox',vx+' '+(b.y-14)+' '+vw+' '+(base+60-(b.y-14)));
+  });
+</script>
+</body>
+</html>
