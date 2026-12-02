@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vanessa Lima | Perita Grafotécnica e Assistente Técnica</title>
-<meta name="description" content="Perita judicial e assistente técnica em Grafotécnica, Documentoscopia e Papiloscopia. Sede em Jacobina/BA, cadastrada em tribunais de diferentes estados.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="description" content="Perita judicial e assistente técnica em Grafotécnica, Documentoscopia e Papiloscopia. Cadastrada como perita em tribunais de diferentes estados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -75,11 +77,8 @@ p{max-width:62ch}
 .top.scrolled{background:rgba(18,13,10,.78);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.mono{
-  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  font:500 19px/1 var(--display);letter-spacing:.02em;color:var(--gold-2);
-  border:1px solid rgba(201,164,106,.5);background:radial-gradient(circle at 30% 25%,rgba(230,201,146,.18),transparent 70%);
-}
+.mono{width:52px;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.foot-logo{width:min(250px,70vw);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
 .brand b{display:block;font:500 22px/1.1 var(--display)}
 .brand small{display:block;font-size:12.5px;color:var(--muted)}
 .top nav ul{display:flex;gap:34px;list-style:none}
@@ -229,6 +228,7 @@ section{position:relative;padding:130px 0}
 .ann circle{fill:none;stroke:#a3412c;stroke-width:1.3}
 .ann text{font:600 13px var(--sans);fill:#a3412c}
 .traits{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;list-style:none}
+.traits-note{margin-top:20px;font:italic 400 18px/1.5 var(--display);color:var(--muted)}
 .traits li{font-size:14px;padding:9px 16px;border-radius:999px;color:var(--soft);
   background:linear-gradient(145deg,rgba(201,164,106,.12),rgba(201,164,106,.03));border:1px solid var(--line)}
 
@@ -421,7 +421,7 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Vanessa Lima, início">
-      <span class="mono" aria-hidden="true">VL</span>
+      <img class="mono" src="img/vl.png" alt="" width="240" height="205">
       <span><b>Vanessa Lima</b><small>Perícia Judicial e Assistência Técnica</small></span>
     </a>
     <nav aria-label="Seções">
@@ -446,7 +446,7 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
     <div class="wrap">
       <div class="hero-text">
         <span class="kicker reveal">Perita Judicial e Assistente Técnica</span>
-        <h1 id="h1" class="reveal d1">Perícia técnica em documentos, assinaturas e <em>identificação</em></h1>
+        <h1 id="h1" class="reveal d1">Perícia técnica em assinaturas, documentos e <em>identificação humana</em></h1>
         <p class="lead reveal d2">Atuação em Grafotécnica, Documentoscopia e Papiloscopia, com abordagem técnica, criteriosa e compatível com as particularidades de cada demanda pericial.</p>
         <div class="hero-ctas reveal d3">
           <a class="btn btn-gold" href="https://wa.me/5574998144625" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Falar com a perita</a>
@@ -454,7 +454,7 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
         </div>
         <div class="hero-id reveal d3">
           <span class="sig" aria-hidden="true">Vanessa Lima</span>
-          <span>Cadastrada como perita em tribunais de diferentes estados. Sede em Jacobina, Bahia.</span>
+          <span>Cadastrada como perita em tribunais de diferentes estados.</span>
         </div>
       </div>
     </div>
@@ -473,9 +473,9 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
     <div class="wrap">
       <div class="proof-grid reveal">
         <div class="proof-item"><svg class="ico"><use href="#i-court"/></svg><div><strong>Perita judicial cadastrada</strong><span>Em tribunais de diferentes estados</span></div></div>
-        <div class="proof-item"><svg class="ico"><use href="#i-layers"/></svg><div><strong>Três áreas de formação</strong><span>Grafotécnica, Documentoscopia e Papiloscopia</span></div></div>
+        <div class="proof-item"><svg class="ico"><use href="#i-layers"/></svg><div><strong>Três áreas periciais</strong><span>Grafotécnica, Documentoscopia e Papiloscopia</span></div></div>
         <div class="proof-item"><svg class="ico"><use href="#i-clip"/></svg><div><strong>Judicial e extrajudicial</strong><span>Perícia e assistência técnica às partes</span></div></div>
-        <div class="proof-item"><svg class="ico"><use href="#i-pin"/></svg><div><strong>Sede em Jacobina/BA</strong><span>Atuação em diferentes comarcas</span></div></div>
+        <div class="proof-item"><svg class="ico"><use href="#i-pin"/></svg><div><strong>Atuação em diferentes comarcas</strong><span>Conforme a natureza e necessidade da perícia</span></div></div>
       </div>
     </div>
   </section>
@@ -590,12 +590,13 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
       </div>
       <div>
         <span class="kicker reveal">Grafotécnica</span>
-        <h2 class="reveal d1">Mais do que uma <em>comparação visual</em></h2>
+        <h2 class="reveal d1">Muito além da <em>comparação visual</em></h2>
         <p class="lead reveal d2" style="margin-top:24px">A análise grafotécnica não se resume à observação de semelhanças entre assinaturas.</p>
-        <p class="reveal d2" style="margin-top:16px;color:var(--soft)">O exame considera as características do movimento gráfico e outros elementos capazes de revelar as particularidades da escrita. O confronto é feito a partir de material tecnicamente adequado e de padrões compatíveis com o objeto examinado.</p>
+        <p class="reveal d2" style="margin-top:16px;color:var(--soft)">O exame considera um conjunto de características gráficas e elementos individualizadores da escrita, avaliados de forma integrada e em confronto com padrões tecnicamente adequados.</p>
         <ul class="traits reveal d3" aria-label="Características observadas">
-          <li>Movimento gráfico</li><li>Ritmo</li><li>Pressão</li><li>Inclinação</li><li>Proporção</li><li>Desenvolvimento dos traços</li><li>Ligações</li><li>Ataques</li><li>Remates</li>
+          <li>Morfologia</li><li>Método de construção</li><li>Conexões</li><li>Ataques e remates</li><li>Espaçamento</li><li>Alinhamento</li><li>Posicionamento</li><li>Inclinação</li><li>Calibre e proporções</li><li>Pressão</li><li>Velocidade</li><li>Dinamismo</li><li>Ritmo gráfico</li><li>Grau de habilidade</li>
         </ul>
+        <p class="traits-note reveal d3">Entre outros elementos técnicos considerados de acordo com as características do material examinado.</p>
       </div>
     </div>
   </section>
@@ -734,7 +735,7 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
         <details class="reveal"><summary>Qual a diferença entre perito judicial e assistente técnico?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
           <div class="ans">O perito é nomeado pelo juiz e atua de forma imparcial para auxiliar o Juízo. O assistente técnico é indicado por uma das partes, é de sua confiança e acompanha tecnicamente a perícia, podendo apresentar parecer sobre o laudo.</div></details>
         <details class="reveal"><summary>Quando devo indicar um assistente técnico?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
-          <div class="ans">Após a nomeação do perito, as partes têm 15 dias para indicar assistente técnico e apresentar quesitos (art. 465, §1º, do CPC). O ideal é buscar apoio técnico antes desse prazo.</div></details>
+          <div class="ans">As partes têm 15 dias, contados da intimação do despacho de nomeação do perito, para indicar assistente técnico e apresentar quesitos (art. 465, §1º, do CPC). O ideal é buscar apoio técnico antes desse prazo.</div></details>
         <details class="reveal"><summary>Uma cópia ou foto do documento serve para a perícia?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
           <div class="ans">Depende do que se quer examinar. Cópias e imagens em baixa resolução limitam a observação de elementos como pressão e dinâmica do traço. Sempre que possível, o exame deve ser feito sobre o original.</div></details>
         <details class="reveal"><summary>O que são padrões de confronto?<span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
@@ -751,12 +752,11 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
       <div class="contact-panel reveal">
         <div class="contact-body">
           <span class="kicker">Contato profissional</span>
-          <h2>Vamos analisar o <em>seu caso</em></h2>
+          <h2>Perícia conduzida com <em>método e responsabilidade</em></h2>
           <p class="lead">Para assuntos relacionados à atuação pericial, nomeações judiciais ou assistência técnica.</p>
           <div class="contact-list">
             <a href="tel:+5574998144625"><span class="icon-badge"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Telefone e WhatsApp</small>(74) 99814-4625</span></a>
             <a href="mailto:periciavanessalima@gmail.com"><span class="icon-badge"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>E-mail</small>periciavanessalima@gmail.com</span></a>
-            <div><span class="icon-badge"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Sede</small>Jacobina, Bahia</span></div>
           </div>
           <a class="btn btn-gold" href="https://wa.me/5574998144625" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Conversar pelo WhatsApp</a>
         </div>
@@ -769,7 +769,7 @@ footer .copy{width:100%;text-align:center;color:#6f6253;font-size:13px;margin-to
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#inicio"><span class="mono" aria-hidden="true">VL</span><span><b>Vanessa Lima</b><small>Perícia Judicial e Assistência Técnica</small></span></a>
+    <a class="brand" href="#inicio" aria-label="Vanessa Lima, voltar ao início"><img class="foot-logo" src="img/logo-vanessa-lima.png" alt="Vanessa Lima, Perita Grafotécnica e Papiloscópica" width="806" height="658" loading="lazy"></a>
     <div class="areas-line">Grafotécnica · Documentoscopia · Papiloscopia</div>
     <div class="areas-line">www.peritalima.com.br</div>
     <div class="copy">© 2026 Vanessa Lima. Todos os direitos reservados.</div>
